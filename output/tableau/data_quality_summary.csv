@@ -1,0 +1,6 @@
+stage,rows,rows_removed_vs_prev,pct_of_raw
+raw_loaded,24083384,,100.0
+after_dedup,24083384,0,100.0
+after_dropna,18664783,5418601,77.5
+after_realistic_filters,17649000,1015783,73.28
+final_clean,17648563,437,73.28

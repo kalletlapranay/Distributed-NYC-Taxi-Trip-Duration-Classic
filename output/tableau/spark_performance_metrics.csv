@@ -1,0 +1,10 @@
+metric,value
+spark_version,3.5.3
+master,local[6]
+driver_memory,8g
+shuffle_partitions,24
+default_parallelism,6
+data_partitions,7
+total_rows,24083384
+clean_rows,17648563
+model_sample_rows,60103

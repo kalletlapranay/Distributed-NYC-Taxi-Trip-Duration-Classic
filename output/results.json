@@ -1,0 +1,330 @@
+{
+  "task1": {
+    "storage_format": "parquet",
+    "num_files": 6,
+    "file_sizes_mb": {
+      "yellow_tripdata_2025-01.parquet": 56.42,
+      "yellow_tripdata_2025-02.parquet": 57.55,
+      "yellow_tripdata_2025-03.parquet": 66.72,
+      "yellow_tripdata_2025-04.parquet": 64.23,
+      "yellow_tripdata_2025-05.parquet": 74.23,
+      "yellow_tripdata_2025-06.parquet": 70.14
+    },
+    "total_file_size_mb": 389.29,
+    "row_count": 24083384,
+    "column_count": 20,
+    "num_partitions": 7,
+    "schema": [
+      [
+        "VendorID",
+        "int"
+      ],
+      [
+        "tpep_pickup_datetime",
+        "timestamp_ntz"
+      ],
+      [
+        "tpep_dropoff_datetime",
+        "timestamp_ntz"
+      ],
+      [
+        "passenger_count",
+        "bigint"
+      ],
+      [
+        "trip_distance",
+        "double"
+      ],
+      [
+        "RatecodeID",
+        "bigint"
+      ],
+      [
+        "store_and_fwd_flag",
+        "string"
+      ],
+      [
+        "PULocationID",
+        "int"
+      ],
+      [
+        "DOLocationID",
+        "int"
+      ],
+      [
+        "payment_type",
+        "bigint"
+      ],
+      [
+        "fare_amount",
+        "double"
+      ],
+      [
+        "extra",
+        "double"
+      ],
+      [
+        "mta_tax",
+        "double"
+      ],
+      [
+        "tip_amount",
+        "double"
+      ],
+      [
+        "tolls_amount",
+        "double"
+      ],
+      [
+        "improvement_surcharge",
+        "double"
+      ],
+      [
+        "total_amount",
+        "double"
+      ],
+      [
+        "congestion_surcharge",
+        "double"
+      ],
+      [
+        "Airport_fee",
+        "double"
+      ],
+      [
+        "cbd_congestion_fee",
+        "double"
+      ]
+    ],
+    "spark_version": "3.5.3"
+  },
+  "task2": {
+    "audit": [
+      {
+        "stage": "raw_loaded",
+        "rows": 24083384
+      },
+      {
+        "stage": "after_dedup",
+        "rows": 24083384
+      },
+      {
+        "stage": "after_dropna",
+        "rows": 18664783
+      },
+      {
+        "stage": "after_realistic_filters",
+        "rows": 17649000
+      },
+      {
+        "stage": "final_clean",
+        "rows": 17648563
+      }
+    ],
+    "final_rows": 17648563,
+    "removed_rows": 6434821,
+    "removed_pct": 26.72,
+    "long_trip_count": 1944163,
+    "short_trip_count": 15704400,
+    "long_trip_rate": 11.02
+  },
+  "task3": {
+    "model_metrics": {
+      "LogisticRegression": {
+        "accuracy": 0.9428,
+        "precision": 0.94,
+        "recall": 0.9428,
+        "f1": 0.9377,
+        "auc": 0.9617,
+        "train_time_sec": 19.8,
+        "best_params": {
+          "elasticNetParam": 0.5,
+          "maxIter": 50,
+          "regParam": 0.01
+        }
+      },
+      "DecisionTree": {
+        "accuracy": 0.9455,
+        "precision": 0.9427,
+        "recall": 0.9455,
+        "f1": 0.9413,
+        "auc": 0.8204,
+        "train_time_sec": 13.4,
+        "best_params": {
+          "maxBins": 32,
+          "maxDepth": 5
+        }
+      },
+      "RandomForest": {
+        "accuracy": 0.9349,
+        "precision": 0.9346,
+        "recall": 0.9349,
+        "f1": 0.925,
+        "auc": 0.9482,
+        "train_time_sec": 63.0,
+        "best_params": {
+          "maxBins": 32,
+          "maxDepth": 12,
+          "numTrees": 50
+        }
+      },
+      "GBT": {
+        "accuracy": 0.9508,
+        "precision": 0.9484,
+        "recall": 0.9508,
+        "f1": 0.9484,
+        "auc": 0.9709,
+        "train_time_sec": 397.2,
+        "best_params": {
+          "maxBins": 32,
+          "maxDepth": 5,
+          "maxIter": 50
+        }
+      }
+    },
+    "sample_rows": 60103,
+    "train_rows": 48293,
+    "test_rows": 11810,
+    "feature_cols_categorical": [
+      "VendorID",
+      "RatecodeID",
+      "payment_type",
+      "PULocationID",
+      "DOLocationID"
+    ],
+    "feature_cols_numeric": [
+      "trip_distance",
+      "trip_hour",
+      "trip_day",
+      "trip_month",
+      "pickup_weekday",
+      "passenger_count"
+    ],
+    "best_model": "GBT"
+  },
+  "task5": {
+    "importance_model": "GBT",
+    "top_features": [
+      [
+        "trip_distance",
+        0.55689
+      ],
+      [
+        "trip_hour",
+        0.14284
+      ],
+      [
+        "pickup_weekday",
+        0.05299
+      ],
+      [
+        "trip_month",
+        0.038047
+      ],
+      [
+        "RatecodeID_oh_99",
+        0.016909
+      ],
+      [
+        "DOLocationID_oh_138",
+        0.013268
+      ],
+      [
+        "PULocationID_oh_138",
+        0.010936
+      ],
+      [
+        "RatecodeID_oh_1",
+        0.008828
+      ],
+      [
+        "trip_day",
+        0.008824
+      ],
+      [
+        "DOLocationID_oh_230",
+        0.00779
+      ],
+      [
+        "PULocationID_oh_68",
+        0.006947
+      ],
+      [
+        "DOLocationID_oh_181",
+        0.005847
+      ],
+      [
+        "PULocationID_oh_186",
+        0.005449
+      ],
+      [
+        "PULocationID_oh_132",
+        0.005109
+      ],
+      [
+        "DOLocationID_oh_61",
+        0.004434
+      ]
+    ],
+    "roc_auc": {
+      "LogisticRegression": 0.9617,
+      "DecisionTree": 0.952,
+      "RandomForest": 0.9482,
+      "GBT": 0.9709
+    },
+    "pr_auc": {
+      "LogisticRegression": 0.818,
+      "DecisionTree": 0.7885,
+      "RandomForest": 0.8058,
+      "GBT": 0.866
+    },
+    "stability": {
+      "LogisticRegression": {
+        "acc_base": 0.9428,
+        "acc_pert": 0.9443,
+        "acc_delta": 0.0015,
+        "f1_base": 0.9377,
+        "f1_pert": 0.9399,
+        "f1_delta": 0.0022,
+        "auc_base": 0.9617,
+        "auc_pert": 0.9621,
+        "auc_delta": 0.0004
+      },
+      "DecisionTree": {
+        "acc_base": 0.9455,
+        "acc_pert": 0.9488,
+        "acc_delta": 0.0033,
+        "f1_base": 0.9413,
+        "f1_pert": 0.9461,
+        "f1_delta": 0.0048,
+        "auc_base": 0.8204,
+        "auc_pert": 0.8431,
+        "auc_delta": 0.0227
+      },
+      "RandomForest": {
+        "acc_base": 0.9349,
+        "acc_pert": 0.939,
+        "acc_delta": 0.0041,
+        "f1_base": 0.925,
+        "f1_pert": 0.9314,
+        "f1_delta": 0.0064,
+        "auc_base": 0.9482,
+        "auc_pert": 0.9521,
+        "auc_delta": 0.0039
+      },
+      "GBT": {
+        "acc_base": 0.9508,
+        "acc_pert": 0.9542,
+        "acc_delta": 0.0034,
+        "f1_base": 0.9484,
+        "f1_pert": 0.9522,
+        "f1_delta": 0.0038,
+        "auc_base": 0.9709,
+        "auc_pert": 0.9692,
+        "auc_delta": -0.0017
+      }
+    },
+    "most_stable": "LogisticRegression",
+    "least_stable": "DecisionTree"
+  }
+}

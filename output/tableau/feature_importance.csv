@@ -1,0 +1,16 @@
+rank,feature,importance,model
+1,trip_distance,0.55689,GBT
+2,trip_hour,0.14284,GBT
+3,pickup_weekday,0.05299,GBT
+4,trip_month,0.038047,GBT
+5,RatecodeID_oh_99,0.016909,GBT
+6,DOLocationID_oh_138,0.013268,GBT
+7,PULocationID_oh_138,0.010936,GBT
+8,RatecodeID_oh_1,0.008828,GBT
+9,trip_day,0.008824,GBT
+10,DOLocationID_oh_230,0.00779,GBT
+11,PULocationID_oh_68,0.006947,GBT
+12,DOLocationID_oh_181,0.005847,GBT
+13,PULocationID_oh_186,0.005449,GBT
+14,PULocationID_oh_132,0.005109,GBT
+15,DOLocationID_oh_61,0.004434,GBT

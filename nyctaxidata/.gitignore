@@ -1,0 +1,2 @@
+# Ignore large raw parquet datasets
+*.parquet

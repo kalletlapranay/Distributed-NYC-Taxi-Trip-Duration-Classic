@@ -1,0 +1,5 @@
+model,accuracy,precision,recall,f1,auc,train_time_sec,best_params
+LogisticRegression,0.9428,0.94,0.9428,0.9377,0.9617,19.8,"{""elasticNetParam"": 0.5, ""maxIter"": 50, ""regParam"": 0.01}"
+DecisionTree,0.9455,0.9427,0.9455,0.9413,0.8204,13.4,"{""maxBins"": 32, ""maxDepth"": 5}"
+RandomForest,0.9349,0.9346,0.9349,0.925,0.9482,63.0,"{""maxBins"": 32, ""maxDepth"": 12, ""numTrees"": 50}"
+GBT,0.9508,0.9484,0.9508,0.9484,0.9709,397.2,"{""maxBins"": 32, ""maxDepth"": 5, ""maxIter"": 50}"

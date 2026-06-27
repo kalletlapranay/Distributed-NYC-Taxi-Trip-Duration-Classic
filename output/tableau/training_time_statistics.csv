@@ -1,0 +1,5 @@
+model,train_time_sec,auc,f1
+LogisticRegression,19.8,0.9617,0.9377
+DecisionTree,13.4,0.8204,0.9413
+RandomForest,63.0,0.9482,0.925
+GBT,397.2,0.9709,0.9484
